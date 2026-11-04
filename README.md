@@ -99,6 +99,16 @@ The plugin runs the server anonymously (no key). For higher rate limits, add a f
 `ssk_` key from [scholar-sidekick.com/account](https://scholar-sidekick.com/account)
 via `claude mcp add` as shown above, or use the hosted endpoint below.
 
+### Grok Build plugin
+
+The `grok-plugin/` folder is a [Grok Build](https://x.ai/news/grok-plugin-marketplace)
+plugin: the hosted MCP server plus the same agent skill. No key, nothing runs
+locally:
+
+```bash
+grok plugin install scholar-sidekick --trust
+```
+
 ### Cursor / VS Code / Windsurf
 
 Add to `.cursor/mcp.json` or `.vscode/mcp.json`. No key needed:

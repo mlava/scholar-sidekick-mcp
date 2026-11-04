@@ -6,7 +6,7 @@ publishes to npm via **trusted publishing** (OIDC — no `NPM_TOKEN` exists) and
 attaches a **Sigstore provenance attestation** binding the tarball to the
 release commit. `ci.yml` still runs typecheck + tests only.
 
-Every release bumps one version across **six files**, publishes to **npm** and
+Every release bumps one version across **seven files**, publishes to **npm** and
 the **official MCP registry**, and cuts a **GitHub Release** with the two
 `.mcpb` bundles attached.
 
@@ -21,9 +21,9 @@ tag (e.g. `v0.8.1`). Tag convention is `vX.Y.Z`.
 
 ---
 
-## 1. Bump the version in all six files
+## 1. Bump the version in all seven files
 
-The version lives in six places — they must stay identical:
+The version lives in seven places — they must stay identical:
 
 | File | Field |
 |---|---|
@@ -33,6 +33,7 @@ The version lives in six places — they must stay identical:
 | `src/server.ts` | `SERVER_VERSION` |
 | `src/client.ts` | `CLIENT_VERSION` |
 | `plugin/.claude-plugin/plugin.json` | `version` |
+| `grok-plugin/.grok-plugin/plugin.json` | `version` |
 
 Sanity check that nothing is stale:
 
@@ -40,7 +41,7 @@ Sanity check that nothing is stale:
 node scripts/check-version-lockstep.mjs
 ```
 
-This reads all six spots and diffs them against `package.json`, so a spot left
+This reads all seven spots and diffs them against `package.json`, so a spot left
 behind on an older version *fails* — which a `git grep` for the new version
 cannot do (it only proves the spots you found are updated, never that one was
 missed). The publish workflow runs the same check, plus the release tag, before
@@ -70,6 +71,14 @@ Why each matters:
   > via `npx`). `plugin/` has no `package.json`, so the install stays small.
   > The skill is therefore duplicated (`skills/` for `npx skills add` + crawlers,
   > `plugin/skills/` for the plugin); `test/plugin-parity.test.ts` guards the drift.
+- `grok-plugin/.grok-plugin/plugin.json` is the Grok Build plugin manifest. The
+  plugin connects the **hosted** `/api/mcp` endpoint (`grok-plugin/.mcp.json`), so
+  a release here does **not** change what Grok users run — server changes reach
+  them on the main-site deploy. The xAI catalog (`xai-org/plugin-marketplace`)
+  pins a commit SHA with `path: "grok-plugin"`; only a change to the skill or the
+  manifest copy needs a SHA-bump PR there. Keep the version in lockstep anyway so
+  the displayed version is not stale. The skill is a third copy, also guarded by
+  `test/plugin-parity.test.ts`.
 
 ## 2. Verify
 
@@ -197,7 +206,7 @@ Verify the registry/gallery card a day or two later.
 ## Quick reference — the whole run
 
 ```bash
-# after bumping the version in all six files:
+# after bumping the version in all seven files:
 npm run sync:surface         # refresh tools.json + manifest.json; commit any change
 node scripts/check-version-lockstep.mjs
 npm run typecheck && npm run test:ci

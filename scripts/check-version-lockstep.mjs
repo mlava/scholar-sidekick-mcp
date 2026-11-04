@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Guards the six-file version lockstep documented in RELEASE.md step 1.
+ * Guards the seven-file version lockstep documented in RELEASE.md step 1.
  *
  * `package.json` is the reference; every other spot must match it exactly.
  * Optionally also asserts a release tag (`v<version>`) agrees — the publish
@@ -46,6 +46,11 @@ const spots = [
     "plugin/.claude-plugin/plugin.json",
     "version",
     json("plugin/.claude-plugin/plugin.json").version,
+  ],
+  [
+    "grok-plugin/.grok-plugin/plugin.json",
+    "version",
+    json("grok-plugin/.grok-plugin/plugin.json").version,
   ],
 ];
 

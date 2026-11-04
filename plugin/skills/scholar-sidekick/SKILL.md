@@ -24,14 +24,13 @@ Activate this skill when the user:
 
 ### Step 0: Confirm the tools are available
 
-The capabilities this skill uses — `resolveIdentifier`, `formatCitation`, `exportCitation`, `checkRetraction`, `checkOpenAccess`, `verifyCitation` — are **tools provided by the `scholar-sidekick-mcp` MCP server**. They are not shell commands, npm scripts, or a CLI. Do not try to run the tool names in a terminal.
+The capabilities this skill uses — `resolveIdentifier`, `formatCitation`, `exportCitation`, `checkRetraction`, `checkOpenAccess`, `verifyCitation`, `auditBibliography` — are **tools provided by the Scholar Sidekick MCP server**. They are not shell commands, npm scripts, or a CLI. Do not try to run the tool names in a terminal.
 
-Two things must be true before they work:
+**The MCP server must be connected.** These tools appear in your toolset only after the host connects it — Claude Desktop: extension/connector settings; Claude Code: `.mcp.json` or `claude mcp add`; Grok Build: the `scholar-sidekick` plugin; LobeHub: install the matching **MCP plugin**, not just this skill; raw MCP clients: `npx scholar-sidekick-mcp` as the server command, or the hosted endpoint `https://scholar-sidekick.com/api/mcp`.
 
-1. **The MCP server is connected.** These tools appear in your toolset only after the host connects the `scholar-sidekick-mcp` server — Claude Desktop: extension/connector settings; Claude Code: `.mcp.json` or `claude mcp add`; LobeHub: install the matching **MCP plugin**, not just this skill; raw MCP clients: `npx scholar-sidekick-mcp` as the server command.
-2. **`RAPIDAPI_KEY` is set** for that server. Without it the tools return a configuration message instead of data. Get a key at https://rapidapi.com/scholar-sidekick-scholar-sidekick-api/api/scholar-sidekick.
+No API key is needed: the server runs on the free anonymous tier. A free `ssk_` key from https://scholar-sidekick.com/account (set as `SCHOLAR_API_KEY`) only raises rate limits.
 
-**If these tools are not in your available toolset, the server is not connected — say so plainly and stop.** Do not try to invoke the tool names as shell commands, and do not silently install or launch the server yourself. Tell the user the skill needs the `scholar-sidekick-mcp` MCP server connected with a `RAPIDAPI_KEY`, and let them wire it up.
+**If these tools are not in your available toolset, the server is not connected — say so plainly and stop.** Do not try to invoke the tool names as shell commands, and do not silently install or launch the server yourself. Tell the user the skill needs the Scholar Sidekick MCP server connected, and let them wire it up.
 
 ### Step 1: Pick the right tool
 

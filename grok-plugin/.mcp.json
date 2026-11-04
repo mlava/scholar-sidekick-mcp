@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "scholar-sidekick": {
+      "type": "http",
+      "url": "https://scholar-sidekick.com/api/mcp",
+      "note": "Scholar Sidekick hosted MCP server (streamable HTTP). Anonymous free tier: no account, no API key, no OAuth. Tools: verifyCitation, auditBibliography, checkRetraction, checkOpenAccess, resolveIdentifier, formatCitation, exportCitation. All tools are read-only."
+    }
+  }
+}

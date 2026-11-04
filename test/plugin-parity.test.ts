@@ -34,3 +34,29 @@ describe("plugin skill parity", () => {
     expect(() => read("plugin/package.json")).toThrow();
   });
 });
+
+// The Grok Build plugin (`grok-plugin/`) is a third copy. It is a separate
+// directory, not `plugin/`, because it connects the HOSTED server via
+// `.mcp.json` (`type: http`) — putting that `.mcp.json` inside `plugin/` would
+// give Claude Code users a second, duplicate server next to the `npx` one in
+// `plugin.json`. The xAI catalog pins a commit SHA with `path: "grok-plugin"`.
+//   cp -R skills/scholar-sidekick grok-plugin/skills/
+describe("grok plugin parity", () => {
+  it("grok-plugin/skills/scholar-sidekick/SKILL.md is byte-identical to the repo-root skill", () => {
+    expect(read("grok-plugin/skills/scholar-sidekick/SKILL.md")).toBe(
+      read("skills/scholar-sidekick/SKILL.md"),
+    );
+  });
+
+  it("the grok plugin root has no package.json", () => {
+    expect(() => read("grok-plugin/package.json")).toThrow();
+  });
+
+  it("connects only the hosted HTTPS endpoint (no local command)", () => {
+    const { mcpServers } = JSON.parse(read("grok-plugin/.mcp.json"));
+    expect(Object.keys(mcpServers)).toEqual(["scholar-sidekick"]);
+    expect(mcpServers["scholar-sidekick"].type).toBe("http");
+    expect(mcpServers["scholar-sidekick"].url).toBe("https://scholar-sidekick.com/api/mcp");
+    expect(mcpServers["scholar-sidekick"].command).toBeUndefined();
+  });
+});
