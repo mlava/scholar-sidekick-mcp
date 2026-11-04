@@ -75,10 +75,12 @@ Why each matters:
   plugin connects the **hosted** `/api/mcp` endpoint (`grok-plugin/.mcp.json`), so
   a release here does **not** change what Grok users run — server changes reach
   them on the main-site deploy. The xAI catalog (`xai-org/plugin-marketplace`)
-  pins a commit SHA with `path: "grok-plugin"`; only a change to the skill or the
-  manifest copy needs a SHA-bump PR there. Keep the version in lockstep anyway so
-  the displayed version is not stale. The skill is a third copy, also guarded by
-  `test/plugin-parity.test.ts`.
+  pins a commit SHA with `path: "grok-plugin"`. **No SHA-bump PR is needed:** xAI's
+  daily `scripts/bump-plugin-shas.py` job moves the pin to our `HEAD` whenever this
+  `version` differs from the pinned one — so the lockstep bump here is what ships
+  skill/manifest updates to Grok users, and a missed bump silently freezes them
+  (same failure as the Claude Code plugin). The skill is a third copy, also
+  guarded by `test/plugin-parity.test.ts`.
 
 ## 2. Verify
 
