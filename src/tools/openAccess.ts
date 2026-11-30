@@ -16,8 +16,9 @@ export function registerCheckOpenAccessTool(server: McpServer, config: ClientCon
         "free?', or wants the OA license/version before reusing or redistributing. " +
         "Sourced from Unpaywall. Resolves DOI/PMID/PMCID/arXiv/ISBN/ADS inputs to a DOI before lookup; " +
         "inputs that don't map to a DOI return doi=null and reason='no_doi'. " +
-        "Single identifier per call — does NOT accept comma/newline batches; loop one call per " +
-        "identifier for multiple papers. " +
+        "Single identifier per call — does NOT accept comma/newline batches. For several works, " +
+        "call this tool one at a time — never in parallel; parallel calls hit the upstream " +
+        "rate limit and fail. " +
         "Returns: { doi, resolvedFrom?, reason?, result } where result has isOa (boolean), " +
         "oaStatus ('gold' | 'green' | 'hybrid' | 'bronze' | 'closed'), title, " +
         "bestLocation ({url, hostType: 'publisher' | 'repository', license, version: 'submittedVersion' " +

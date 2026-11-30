@@ -37,7 +37,7 @@ Tool selection:
 
 Tips:
 - resolveIdentifier, formatCitation, and exportCitation accept a single identifier or a comma/newline-separated batch — batch when possible to save calls
-- checkRetraction, checkOpenAccess, and verifyCitation accept ONE citation per call. For multiple papers, call the tool once per citation; do not concatenate
+- checkRetraction, checkOpenAccess, and verifyCitation accept ONE citation per call; do not concatenate. For more than one work, call auditBibliography once with the whole list (verification + retraction for up to 25 entries). For open-access status of several works, call checkOpenAccess one at a time — never in parallel; parallel calls hit upstream rate limits and fail.
 - Pass identifiers verbatim. The server tolerates DOI URLs (https://doi.org/...), "PMID:" / "PMC" prefixes, "arXiv:" prefixes, and ISBN hyphens
 - Default style for formatCitation is Vancouver. If the user does not name a style, ask before defaulting`;
 

@@ -92,7 +92,7 @@ const SINGLE_ID_DESCRIPTION_BASE =
   "A single scholarly identifier to check. 1–500 characters. " +
   "Non-DOI inputs are resolved to a DOI server-side before the lookup; if no DOI can be derived, " +
   "the tool returns doi=null with reason='no_doi'. Pass exactly one identifier — comma/newline " +
-  "batches are NOT accepted by this tool; loop one call per identifier for multiple papers.";
+  "batches are NOT accepted by this tool.";
 
 export const CheckRetractionInput = z.strictObject({
   id: z

@@ -23,7 +23,9 @@ export function registerVerifyCitationTool(
         "the paper at that identifier. Use when the user pastes a citation and asks 'is this real?' or " +
         "'check this DOI' — most fabricated citations resolve cleanly under doi.org but their cited " +
         "title and the resolved title disagree. " +
-        "Single citation per call. Required: `title` plus exactly one identifier (doi, pmid, pmcid, isbn, " +
+        "Single citation per call. For more than one citation, call auditBibliography once with " +
+        "the whole list instead of parallel verifyCitation calls. " +
+        "Required: `title` plus exactly one identifier (doi, pmid, pmcid, isbn, " +
         "arxiv, issn, ads, or whoIrisUrl). Optional refinements: author (first-author family name), year, " +
         "container (journal). Set `semanticTitle: true` (any tier) to add a semantic same-work check " +
         "that catches one-word title swaps string similarity misses (a flagged match becomes " +

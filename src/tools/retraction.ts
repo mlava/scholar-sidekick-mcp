@@ -21,8 +21,10 @@ export function registerCheckRetractionTool(server: McpServer, config: ClientCon
         "Sourced from Crossref `updated-by` (which mirrors Retraction Watch). " +
         "Resolves DOI/PMID/PMCID/arXiv/ADS inputs to a DOI before lookup; ISBN inputs always return " +
         "doi=null and reason='no_doi' since books are not in the retraction graph. " +
-        "Single identifier per call — does NOT accept comma/newline batches; for a handful of " +
-        "papers loop one call per identifier, for a bibliography use auditBibliography. " +
+        "Single identifier per call — does NOT accept comma/newline batches. For more than one " +
+        "work, call auditBibliography once with the whole list (it runs this retraction check " +
+        "on up to 25 entries); do not fan out parallel calls to this tool — parallel calls " +
+        "hit the upstream rate limit and fail. " +
         "Returns: { doi, resolvedFrom?, reason?, result } where result has isRetracted, hasCorrections, " +
         "hasConcern (booleans), notices (array of {type: 'retraction'|'correction'|'expression-of-concern', " +
         "label, doi, date, source}), and title; result is null when no DOI could be resolved and reason " +

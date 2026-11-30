@@ -43,7 +43,7 @@ No API key is needed: the server runs on the free anonymous tier. A free `ssk_` 
 
 For end-to-end "raw IDs → exportable bibliography" workflows, chain `resolveIdentifier` → `formatCitation` → `exportCitation` in a single response — the tools compose. Example: "resolve these three IDs, format each in AMA, then export the set as BibTeX" exercises all three tools in one prompt.
 
-For multi-paper retraction or open-access sweeps, call `checkRetraction` / `checkOpenAccess` once per identifier — these tools accept exactly one `id` per call. Do not concatenate multiple identifiers; the server will reject batches.
+For more than one work, call `auditBibliography` once with the whole list (verification + retraction, up to 25 entries) rather than fanning out parallel single-item calls. For the open-access status of several works, call `checkOpenAccess` one at a time, never in parallel; parallel calls hit the upstream rate limit and fail. Do not concatenate multiple identifiers — the single-work tools reject batches.
 
 ### Step 2: Pass identifiers verbatim
 
@@ -53,7 +53,7 @@ The server tolerates DOI URLs (`https://doi.org/...`), `PMID:` / `PMC` prefixes,
 
 `resolveIdentifier`, `formatCitation`, and `exportCitation` accept a single identifier or a comma- or newline-separated batch in the `text` parameter. If the user provides multiple identifiers, send them in one call rather than looping.
 
-`checkRetraction` and `checkOpenAccess` take one identifier per call (parameter is `id`, not `text`). For a few papers, loop one call per identifier.
+`checkRetraction` and `checkOpenAccess` take one identifier per call (parameter is `id`, not `text`). For more than one work, use `auditBibliography` for verification and retractions; for several open-access checks, call `checkOpenAccess` one at a time, never in parallel — parallel calls hit the upstream rate limit and fail.
 
 To check a **whole reference list** — "check all these citations", "check these for retractions", the end of a literature review — call `auditBibliography` once instead of looping. It runs the `verifyCitation` check plus a retraction lookup on every entry (up to 25 per call) and returns a per-entry verdict table with a summary. Pass BibTeX / RIS / CSL-JSON text as `bibliography`, or, for a plain pasted list, extract a title plus one identifier per reference into `claims`.
 
